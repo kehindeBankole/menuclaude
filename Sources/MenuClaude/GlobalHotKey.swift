@@ -12,8 +12,8 @@ import Foundation
 @MainActor
 final class GlobalHotKey {
 
-    /// Four-char code identifying our hotkeys ('MGPT').
-    private static let signature = OSType(0x4D47_5054)
+    /// Four-char code identifying our hotkeys ('MCLD').
+    private static let signature = OSType(0x4D43_4C44)
 
     private static var handlers: [UInt32: () -> Void] = [:]
     private static var nextID: UInt32 = 1
@@ -71,7 +71,7 @@ final class GlobalHotKey {
 
         InstallEventHandler(
             GetEventDispatcherTarget(),
-            menuGPTHotKeyCallback,
+            menuClaudeHotKeyCallback,
             1,
             &spec,
             nil,
@@ -81,7 +81,7 @@ final class GlobalHotKey {
 }
 
 /// Must be a free function so it can be bridged to a C function pointer.
-private func menuGPTHotKeyCallback(
+private func menuClaudeHotKeyCallback(
     _ nextHandler: EventHandlerCallRef?,
     _ event: EventRef?,
     _ userData: UnsafeMutableRawPointer?

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Appends timestamped lines to `/tmp/menugpt.log`.
+/// Appends timestamped lines to `/tmp/menuclaude.log`.
 ///
 /// `NSLog` from this app doesn't reliably surface in the unified log, which is
 /// exactly when you need it: the listening pipeline spans an audio thread, an
@@ -8,7 +8,7 @@ import Foundation
 /// symptom. A plain file you can `tail -f` beats fighting `log stream`.
 enum Diag {
 
-    static let path = "/tmp/menugpt.log"
+    static let path = "/tmp/menuclaude.log"
 
     private static let lock = NSLock()
     private static let formatter: DateFormatter = {

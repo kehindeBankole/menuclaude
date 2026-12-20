@@ -165,7 +165,7 @@ final class RecordingController {
     private func beginCapture() async throws {
         Diag.log("begin: checking microphone access (status=\(AVCaptureDevice.authorizationStatus(for: .audio).rawValue))")
         guard await requestMicrophoneAccess() else {
-            state = .failed("Microphone access not granted. Open System Settings → Privacy & Security → Microphone and enable MenuGPT.")
+            state = .failed("Microphone access not granted. Open System Settings → Privacy & Security → Microphone and enable MenuClaude.")
             return
         }
 

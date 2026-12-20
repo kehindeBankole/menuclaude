@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "MenuGPT",
+    name: "MenuClaude",
     // macOS 26 is required by the listening feature: SpeechAnalyzer /
     // SpeechTranscriber (Transcriber.swift) ship in 26, and Core Audio process
     // taps need 14.2. The panel itself would run on 14, so if you ever want to
@@ -11,8 +11,8 @@ let package = Package(
     platforms: [.macOS("26.0")],
     targets: [
         .executableTarget(
-            name: "MenuGPT",
-            path: "Sources/MenuGPT",
+            name: "MenuClaude",
+            path: "Sources/MenuClaude",
             swiftSettings: [
                 .swiftLanguageMode(.v6)
             ],

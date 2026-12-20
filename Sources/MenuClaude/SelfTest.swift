@@ -2,7 +2,7 @@ import AVFoundation
 import AppKit
 import Foundation
 
-/// Diagnostic mode: `MenuGPT.app/Contents/MacOS/MenuGPT --self-test [seconds]`
+/// Diagnostic mode: `MenuClaude.app/Contents/MacOS/MenuClaude --self-test [seconds]`
 ///
 /// Runs the whole listening pipeline once and prints what happened — tap
 /// creation, aggregate device, channel count, how much audio actually arrived,
@@ -31,7 +31,7 @@ final class SelfTestDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func run() async {
-        print("MenuGPT self-test — capturing \(Int(duration))s of system audio + microphone")
+        print("MenuClaude self-test — capturing \(Int(duration))s of system audio + microphone")
         print("Play something audible (a video, some music) so there is signal to find.\n")
 
         guard await requestMicrophone() else {

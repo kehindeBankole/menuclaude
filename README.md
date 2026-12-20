@@ -1,8 +1,8 @@
-# MenuGPT
+# MenuClaude
 
-ChatGPT in a menu bar panel that doesn't pull you out of whatever app you're in.
+Claude in a menu bar panel that doesn't pull you out of whatever app you're in.
 
-No Dock icon, no Cmd-Tab entry, no app switch. Press ⌘⇧Space (or click the menu
+No Dock icon, no Cmd-Tab entry, no app switch. Press ⌃⇧Space (or click the menu
 bar icon), type, press Escape. Your editor stays frontmost the whole time and
 your cursor is exactly where you left it.
 
@@ -20,12 +20,12 @@ Requires Xcode command line tools. No third-party dependencies.
 
 | | |
 |---|---|
-| ⌘⇧Space | Toggle the panel |
+| ⌃⇧Space | Toggle the panel |
 | Click menu bar icon | Toggle the panel |
 | Escape, ⌘W | Dismiss |
 | Click anywhere outside | Dismiss |
-| **⌘⇧L** | **Start / stop listening** |
-| **⌃⌥S** | **Start / stop watching the screen** |
+| **⌃⇧L** | **Start / stop listening** |
+| **⌃⌥D** | **Start / stop watching the screen** |
 | ⌘N | New chat |
 | ⌘R | Reload |
 | ⌘⇧B | Open current page in your browser |
@@ -34,11 +34,11 @@ Requires Xcode command line tools. No third-party dependencies.
 Drag the top strip to move the panel; drag its edges to resize. The size is
 remembered.
 
-**Launch at login:** System Settings → General → Login Items → add MenuGPT.
+**Launch at login:** System Settings → General → Login Items → add MenuClaude.
 
 ## Listening
 
-Press ⌘⇧L (or the waveform button in the panel). The menu bar icon turns red and
+Press ⌃⇧L (or the waveform button in the panel). The menu bar icon turns red and
 starts counting. Press it again and the transcript lands in the composer, ready
 for you to edit and send.
 
@@ -66,7 +66,7 @@ and the default input (mic), with drift compensation on, and the mic as the
 clock master. Core Audio keeps them locked and we read one already-synchronised
 stream out the other side.
 
-The tap is built with `monoGlobalTapButExcludeProcesses`, excluding MenuGPT's own
+The tap is built with `monoGlobalTapButExcludeProcesses`, excluding MenuClaude's own
 process — so it can never record its own audio back into the transcript.
 
 ### Why there's no AVAudioEngine
@@ -121,7 +121,7 @@ this thing is listening, it should be obvious from across the room.
 ### Diagnostics
 
 ```sh
-dist/MenuGPT.app/Contents/MacOS/MenuGPT --self-test 8
+dist/MenuClaude.app/Contents/MacOS/MenuClaude --self-test 8
 ```
 
 Runs the whole pipeline once and prints each stage: tap creation, aggregate
@@ -130,7 +130,7 @@ transcript. Worth running if listening misbehaves — a tap that returns silence
 looks exactly like a quiet room, and this tells the two apart. Per-channel levels
 separate "the mic is dead" from "the tap is dead" from "the room was quiet".
 
-For the live app, `tail -f /tmp/menugpt.log` traces every stage:
+For the live app, `tail -f /tmp/menuclaude.log` traces every stage:
 
 ```
 state → recording(since: …)
@@ -152,19 +152,19 @@ Shortcuts, Raycast, or a Stream Deck:
 
 ```swift
 DistributedNotificationCenter.default().postNotificationName(
-    Notification.Name("com.kehinde.menugpt.toggleRecording"),
+    Notification.Name("com.kehinde.menuclaude.toggleRecording"),
     object: nil, userInfo: nil, deliverImmediately: true)
 ```
 
 ## Watching the screen
 
-Press ⌃⌥S (or the dashed-rectangle button in the panel). Screenshots are taken
+Press ⌃⌥D (or the dashed-rectangle button in the panel). Screenshots are taken
 every two seconds; press it again and four evenly-spaced frames are attached to
 the composer with a prompt, again without sending.
 
 Screenshots rather than video, because images are what a chat model can read —
 `SCScreenshotManager` gives one clean frame per call with no stream lifecycle to
-manage. MenuGPT excludes **its own windows** from the capture, so frames never
+manage. MenuClaude excludes **its own windows** from the capture, so frames never
 contain the panel that is about to ask about them.
 
 Near-identical frames are dropped, so a static screen costs nothing. Retained
@@ -195,7 +195,7 @@ This is why the app is AppKit rather than Tauri or Electron: item 2 is a
 first-party `NSPanel` style mask here, and a third-party native shim in both of
 those (`tauri-nspanel`, `electron-panel-window`).
 
-One thing no framework can change: typing into ChatGPT *does* take keyboard focus
+One thing no framework can change: typing into Claude *does* take keyboard focus
 from your editor, because only one thing can own the keyboard. What you get is
 that nothing else moves, and focus returns cleanly on dismiss.
 
@@ -235,23 +235,23 @@ that nothing else moves, and focus returns cleanly on dismiss.
   System Settings — a lot of friction, and a permission prompt that makes a small
   app look like a keylogger. Carbon needs no permissions at all.
 - **The shortcut is first-come-first-served system wide.** If another app already
-  owns ⌘⇧Space, registration fails, the icon still works, and the right-click
+  owns ⌃⇧Space, registration fails, the icon still works, and the right-click
   menu says so. Change it in `Config.swift`.
 
 ## Tweaking
 
-Everything you're likely to change is in `Sources/MenuGPT/Config.swift`:
+Everything you're likely to change is in `Sources/MenuClaude/Config.swift`:
 the URL, the shortcut, the panel size, the user agent, and which hosts stay in
 the panel vs. open in your browser.
 
 To point it at something else entirely — a self-hosted UI, your company's
 internal tool, any chat front end — change `Config.homeURL` and
-`Config.internalHostSuffixes`. Nothing else is ChatGPT-specific.
+`Config.internalHostSuffixes`. Nothing else is Claude-specific.
 
 ## Layout
 
 ```
-Sources/MenuGPT/
+Sources/MenuClaude/
   main.swift              Entry point
   AppDelegate.swift       Status item, context menu, hotkey wiring
   PanelController.swift   The non-activating panel: show/hide/position/dismiss
@@ -263,7 +263,7 @@ Sources/MenuGPT/
   RecordingController.swift  Record → transcribe → deliver state machine
   ScreenCapture.swift     Periodic screenshots, dedup, frame selection
   ScreenWatchController.swift  Watch → select frames → deliver state machine
-  Diag.swift              Timestamped tracing to /tmp/menugpt.log
+  Diag.swift              Timestamped tracing to /tmp/menuclaude.log
   SelfTest.swift          --self-test diagnostic mode
   GlobalHotKey.swift      Carbon hotkey wrapper
   MainMenu.swift          Key equivalents (see note above)

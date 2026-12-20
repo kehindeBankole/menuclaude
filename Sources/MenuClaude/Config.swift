@@ -5,24 +5,25 @@ import Foundation
 enum Config {
 
     /// The page the panel loads.
-    static let homeURL = URL(string: "https://chatgpt.com/")!
+    static let homeURL = URL(string: "https://claude.ai/new")!
 
-    /// Global shortcut that toggles the panel. Defaults to ⌘⇧Space.
+    /// Global shortcut that toggles the panel. Defaults to ⌃⇧Space, so it never collides
+    /// with MenuGPT's ⌘⇧Space (Carbon hotkeys are first-come-first-served).
     ///
     /// `keyCode` values are virtual key codes from `Carbon.HIToolbox`
     /// (`kVK_Space`, `kVK_ANSI_J`, …). Modifiers are Carbon masks:
     /// `cmdKey`, `shiftKey`, `optionKey`, `controlKey` — combine with `|`.
     static let hotKeyCode = UInt32(kVK_Space)
-    static let hotKeyModifiers = UInt32(cmdKey | shiftKey)
+    static let hotKeyModifiers = UInt32(controlKey | shiftKey)
 
     /// Human-readable form of the shortcut above, shown in the right-click menu.
-    static let hotKeyDisplayName = "⌘⇧Space"
+    static let hotKeyDisplayName = "⌃⇧Space"
 
     /// Starts and stops listening without opening the panel first. Defaults to
-    /// ⌘⇧L.
+    /// ⌃⇧L (MenuGPT owns ⌘⇧L).
     static let recordHotKeyCode = UInt32(kVK_ANSI_L)
-    static let recordHotKeyModifiers = UInt32(cmdKey | shiftKey)
-    static let recordHotKeyDisplayName = "⌘⇧L"
+    static let recordHotKeyModifiers = UInt32(controlKey | shiftKey)
+    static let recordHotKeyDisplayName = "⌃⇧L"
 
     // MARK: - Listening
 
@@ -56,7 +57,7 @@ enum Config {
 
     /// WKWebView's stock user agent omits the `Version/… Safari/…` suffix, which
     /// reads as an embedded browser to bot detection and to some SSO providers.
-    /// Presenting a complete Safari UA keeps chatgpt.com rendering its normal
+    /// Presenting a complete Safari UA keeps claude.ai rendering its normal
     /// desktop experience.
     static let userAgent =
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -68,11 +69,10 @@ enum Config {
     ///
     /// Auth hosts must be included or sign-in dead-ends.
     static let internalHostSuffixes = [
-        "chatgpt.com",
-        "openai.com",
-        "oaistatic.com",
-        "oaiusercontent.com",
-        "auth0.com",
+        "claude.ai",
+        "claude.com",
+        "anthropic.com",
+        "claudeusercontent.com",
         "accounts.google.com",
         "google.com",
         "gstatic.com",
@@ -96,12 +96,12 @@ enum Config {
 
     // MARK: - Screen watching
 
-    /// Global shortcut to start/stop watching the screen. Control-Option-S
-    /// rather than a ⌘⇧ combination on purpose: a global hotkey steals the key
+    /// Global shortcut to start/stop watching the screen. Control-Option-D
+    /// (MenuGPT owns ⌃⌥S) rather than a ⌘⇧ combination on purpose: a global hotkey steals the key
     /// from whatever app is frontmost, and ⌘⇧S is Save As almost everywhere.
-    static let watchHotKeyCode = UInt32(kVK_ANSI_S)
+    static let watchHotKeyCode = UInt32(kVK_ANSI_D)
     static let watchHotKeyModifiers = UInt32(controlKey | optionKey)
-    static let watchHotKeyDisplayName = "⌃⌥S"
+    static let watchHotKeyDisplayName = "⌃⌥D"
 
     /// How often a screenshot is taken while watching.
     static let screenCaptureInterval: TimeInterval = 2

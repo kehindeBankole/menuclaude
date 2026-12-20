@@ -35,11 +35,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     ///     osascript -e 'do shell script "..."'   # or Shortcuts, Raycast, etc.
     ///
-    /// Posting `com.kehinde.menugpt.toggleRecording` toggles it. Also the only
+    /// Posting `com.kehinde.menuclaude.toggleRecording` toggles it. Also the only
     /// way to exercise the record path without a keyboard or a mouse, which is
     /// how the context-menu bug above got caught.
-    static let toggleRecordingNotification = Notification.Name("com.kehinde.menugpt.toggleRecording")
-    static let toggleWatchingNotification = Notification.Name("com.kehinde.menugpt.toggleWatching")
+    static let toggleRecordingNotification = Notification.Name("com.kehinde.menuclaude.toggleRecording")
+    static let toggleWatchingNotification = Notification.Name("com.kehinde.menuclaude.toggleWatching")
 
     private func wireRecorder() {
         panelController.onRecordToggle = { [weak self] in self?.recorder.toggle() }
@@ -96,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// Fires when the already-running app is opened again — Spotlight, `open -a
-    /// MenuGPT`, or double-clicking the bundle. Without this, launching it a
+    /// MenuClaude`, or double-clicking the bundle. Without this, launching it a
     /// second time appears to do nothing at all.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         panelController.show(relativeTo: statusItem.button)
@@ -112,13 +112,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let config = NSImage.SymbolConfiguration(pointSize: 15, weight: .regular)
         let image = NSImage(
-            systemSymbolName: "bubble.left.and.bubble.right",
-            accessibilityDescription: "ChatGPT"
+            systemSymbolName: "sparkle",
+            accessibilityDescription: "Claude"
         )?.withSymbolConfiguration(config)
         image?.isTemplate = true
         button.image = image
 
-        button.toolTip = "ChatGPT (\(Config.hotKeyDisplayName))"
+        button.toolTip = "Claude (\(Config.hotKeyDisplayName))"
         button.target = self
         button.action = #selector(statusItemClicked)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -160,7 +160,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func buildContextMenu() -> NSMenu {
         let menu = NSMenu()
 
-        let open = NSMenuItem(title: "Open ChatGPT", action: #selector(togglePanel), keyEquivalent: "")
+        let open = NSMenuItem(title: "Open Claude", action: #selector(togglePanel), keyEquivalent: "")
         open.target = self
         menu.addItem(open)
 
@@ -240,7 +240,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        let quit = NSMenuItem(title: "Quit MenuGPT", action: #selector(quit), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Quit MenuClaude", action: #selector(quit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
 
@@ -274,10 +274,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Not fatal — the menu bar icon still works, and the context menu
         // explains why a shortcut is dead.
         if hotKey == nil {
-            NSLog("MenuGPT: could not register \(Config.hotKeyDisplayName); another app owns it.")
+            NSLog("MenuClaude: could not register \(Config.hotKeyDisplayName); another app owns it.")
         }
         if recordHotKey == nil {
-            NSLog("MenuGPT: could not register \(Config.recordHotKeyDisplayName); another app owns it.")
+            NSLog("MenuClaude: could not register \(Config.recordHotKeyDisplayName); another app owns it.")
         }
     }
 
@@ -308,7 +308,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             elapsedTimer = timer
 
         case .failed(let message):
-            NSLog("MenuGPT recording failed: \(message)")
+            NSLog("MenuClaude recording failed: \(message)")
             // Clear the error badge after a beat so the icon returns to normal.
             Task { [weak self] in
                 try? await Task.sleep(for: .seconds(6))
@@ -344,8 +344,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 button.title = " \(Self.elapsed(since: since)) · \(frames)"
             } else {
                 button.image = NSImage(
-                    systemSymbolName: "bubble.left.and.bubble.right",
-                    accessibilityDescription: "ChatGPT"
+                    systemSymbolName: "sparkle",
+                    accessibilityDescription: "Claude"
                 )?.withSymbolConfiguration(config)
                 button.image?.isTemplate = true
                 button.contentTintColor = nil
@@ -434,7 +434,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         NSApp.activate()
         let alert = NSAlert()
-        alert.messageText = "Couldn't put the transcript into ChatGPT"
+        alert.messageText = "Couldn't put the transcript into Claude"
         alert.informativeText = message + "\n\nThe transcript has been copied to your clipboard instead."
         alert.alertStyle = .warning
         alert.addButton(withTitle: "OK")
@@ -523,7 +523,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let alert = NSAlert()
         alert.messageText = "Sign out and clear data?"
         alert.informativeText =
-            "Removes cookies, caches and local storage for ChatGPT. "
+            "Removes cookies, caches and local storage for Claude. "
             + "You'll need to sign in again next time you open the panel."
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Clear")

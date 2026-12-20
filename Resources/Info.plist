@@ -5,13 +5,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>MenuGPT</string>
+	<string>MenuClaude</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.kehinde.menugpt</string>
+	<string>com.kehinde.menuclaude</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>MenuGPT</string>
+	<string>MenuClaude</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -23,18 +23,18 @@
 
 	<!-- The reason this app never interrupts you: no Dock tile, no Cmd-Tab
 	     entry, no app to "switch to". Paired with the non-activating panel in
-	     PanelController, summoning ChatGPT leaves your current app frontmost. -->
+	     PanelController, summoning Claude leaves your current app frontmost. -->
 	<key>LSUIElement</key>
 	<true/>
 
 	<!-- Shown verbatim in the system permission prompts. Say what it's for;
 	     these are the only explanation the user gets before deciding. -->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>MenuGPT records your microphone while you are listening, so your side of a conversation appears in the transcript sent to ChatGPT.</string>
+	<string>MenuClaude records your microphone while you are listening, so your side of a conversation appears in the transcript sent to Claude.</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>MenuGPT records audio playing on this Mac while you are listening, so the other side of a call or video appears in the transcript sent to ChatGPT.</string>
+	<string>MenuClaude records audio playing on this Mac while you are listening, so the other side of a call or video appears in the transcript sent to Claude.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>MenuGPT converts recorded audio to text on this Mac so it can be sent to ChatGPT as a transcript.</string>
+	<string>MenuClaude converts recorded audio to text on this Mac so it can be sent to Claude as a transcript.</string>
 
 	<key>NSHighResolutionCapable</key>
 	<true/>

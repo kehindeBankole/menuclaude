@@ -6,7 +6,7 @@ import ScreenCaptureKit
 /// Periodic screenshots of the main display.
 ///
 /// Deliberately screenshots on a timer rather than an `SCStream` video capture:
-/// ChatGPT reads images, not video, so a stream would mean decoding frames back
+/// Claude reads images, not video, so a stream would mean decoding frames back
 /// out again for no gain. `SCScreenshotManager` gives one clean image per call
 /// with no stream lifecycle to manage.
 ///
@@ -24,8 +24,8 @@ final class ScreenCapture {
         var errorDescription: String? {
             switch self {
             case .permissionDenied:
-                return "Screen Recording permission is needed. Enable MenuGPT in System Settings → "
-                    + "Privacy & Security → Screen & System Audio Recording, then quit and reopen MenuGPT."
+                return "Screen Recording permission is needed. Enable MenuClaude in System Settings → "
+                    + "Privacy & Security → Screen & System Audio Recording, then quit and reopen MenuClaude."
             case .noDisplay:
                 return "No display was available to capture."
             case .failed(let message):
@@ -94,7 +94,7 @@ final class ScreenCapture {
         }
 
         // Exclude ourselves, or every frame contains the panel that is about to
-        // ask ChatGPT about the frame.
+        // ask Claude about the frame.
         let ownPID = ProcessInfo.processInfo.processIdentifier
         let ownApps = content.applications.filter { $0.processID == ownPID }
 

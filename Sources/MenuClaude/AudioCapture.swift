@@ -204,7 +204,7 @@ final class AudioCapture: @unchecked Sendable {
         let excluded = currentProcessAudioObjectID().map { [$0] } ?? []
 
         let description = CATapDescription(monoGlobalTapButExcludeProcesses: excluded)
-        description.name = "MenuGPT System Audio"
+        description.name = "MenuClaude System Audio"
         description.isPrivate = true
         description.muteBehavior = .unmuted
 
@@ -220,7 +220,7 @@ final class AudioCapture: @unchecked Sendable {
 
     private func createAggregateDevice(micUID: String) throws {
         let description: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "MenuGPT Capture",
+            kAudioAggregateDeviceNameKey: "MenuClaude Capture",
             kAudioAggregateDeviceUIDKey: UUID().uuidString,
             // Private keeps it out of Sound settings and Audio MIDI Setup — it
             // exists only while recording.

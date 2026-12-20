@@ -54,7 +54,7 @@ final class PanelController {
         // real window shadow — so keep the style and hide the chrome.
         panel.titlebarAppearsTransparent = true
         panel.titleVisibility = .hidden
-        panel.title = "ChatGPT"
+        panel.title = "Claude"
         for button in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
             panel.standardWindowButton(button)?.isHidden = true
         }
@@ -249,7 +249,7 @@ final class PanelController {
             MainActor.assumeIsolated {
                 guard let self else { return }
                 // Some windows take key status while genuinely belonging to us:
-                // a file picker for ChatGPT's attach button, and OAuth popups.
+                // a file picker for Claude's attach button, and OAuth popups.
                 // Dismissing on those would pull the panel out from under a
                 // flow the user is halfway through.
                 guard NSApp.modalWindow == nil,

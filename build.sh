@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Assembles MenuGPT.app from the SwiftPM executable.
+# Assembles MenuClaude.app from the SwiftPM executable.
 #
 #   ./build.sh              build for this Mac's architecture
 #   ./build.sh --universal  build a universal (arm64 + x86_64) binary
@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-APP_NAME="MenuGPT"
+APP_NAME="MenuClaude"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP="$ROOT/dist/$APP_NAME.app"
 
@@ -49,9 +49,9 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 # revoked every permission and the app "stopped working" for no visible reason.
 # A development certificate keeps the identity stable across rebuilds.
 #
-# Override with MENUGPT_SIGN_IDENTITY=<sha1-or-name>; falls back to ad-hoc.
-if [[ -n "${MENUGPT_SIGN_IDENTITY:-}" ]]; then
-	IDENTITY="$MENUGPT_SIGN_IDENTITY"
+# Override with MENUCLAUDE_SIGN_IDENTITY=<sha1-or-name>; falls back to ad-hoc.
+if [[ -n "${MENUCLAUDE_SIGN_IDENTITY:-}" ]]; then
+	IDENTITY="$MENUCLAUDE_SIGN_IDENTITY"
 else
 	# Match by SHA-1, not by name: several certificates can share a name and
 	# codesign refuses an ambiguous match.

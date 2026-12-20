@@ -5,7 +5,7 @@ import AppKit
 /// This looks pointless for an `LSUIElement` app — the menu bar is never drawn.
 /// It isn't. `NSApplication` resolves key equivalents by walking the main menu,
 /// so without an Edit menu here, ⌘C / ⌘V / ⌘A / ⌘Z simply do nothing inside the
-/// web view. Pasting into ChatGPT is table stakes, so the menu has to exist even
+/// web view. Pasting into Claude is table stakes, so the menu has to exist even
 /// though nobody will ever see it.
 @MainActor
 enum MainMenu {
@@ -22,7 +22,7 @@ enum MainMenu {
         let item = NSMenuItem()
         let menu = NSMenu()
         menu.addItem(
-            withTitle: "Quit MenuGPT",
+            withTitle: "Quit MenuClaude",
             action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q"
         )

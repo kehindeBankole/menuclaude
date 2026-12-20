@@ -89,7 +89,7 @@ final class WebViewController: NSViewController {
     /// Attaches images to the composer, then sends them with `text`.
     ///
     /// Images go via the pasteboard and `NSResponder.paste(_:)` — the same route
-    /// as pressing ⌘V with a screenshot on the clipboard, which ChatGPT already
+    /// as pressing ⌘V with a screenshot on the clipboard, which Claude already
     /// handles. Building a synthetic `DataTransfer` in JavaScript would be more
     /// direct but is exactly the kind of thing that breaks on a site update.
     func deliver(_ text: String, images: [Data], send: Bool = Config.autoSend) async -> DeliveryResult {
@@ -123,7 +123,7 @@ final class WebViewController: NSViewController {
     private func focusComposer() async {
         let js = """
             (function () {
-              const editor = document.querySelector('#prompt-textarea')
+              const editor = document.querySelector('div.ProseMirror[contenteditable="true"]')
                 || document.querySelector('div[contenteditable="true"]');
               if (editor) { editor.focus(); return 'ok'; }
               return 'no-composer';
@@ -137,7 +137,7 @@ final class WebViewController: NSViewController {
     private func placeCaretAtEnd() async {
         let js = """
             (function () {
-              const editor = document.querySelector('#prompt-textarea')
+              const editor = document.querySelector('div.ProseMirror[contenteditable="true"]')
                 || document.querySelector('div[contenteditable="true"]')
                 || document.querySelector('form textarea');
               if (!editor) { return 'no-composer'; }
@@ -163,8 +163,12 @@ final class WebViewController: NSViewController {
     private func waitForSendEnabled(timeout: TimeInterval) async {
         let js = """
             (function () {
-              const button = document.querySelector('button[data-testid="send-button"]')
-                || document.querySelector('#composer-submit-button');
+              const button = document.querySelector('button[aria-label="Send message"]')
+                || document.querySelector('button[aria-label="Send Message"]')
+                || Array.from(document.querySelectorAll('fieldset button, form button')).find(function (b) {
+                     const label = (b.getAttribute('aria-label') || '').toLowerCase();
+                     return label.startsWith('send');
+                   });
               if (!button) { return 'no-button'; }
               return button.disabled ? 'disabled' : 'ready';
             })();
@@ -179,23 +183,23 @@ final class WebViewController: NSViewController {
         Diag.log("delivery: send button never became enabled within \(Int(timeout))s")
     }
 
-    /// Types `text` into ChatGPT's composer and submits it.
+    /// Types `text` into Claude's composer and submits it.
     ///
     /// This drives someone else's DOM, so it is the most fragile part of the app
-    /// by a wide margin — if ChatGPT restructures its composer, this is what
+    /// by a wide margin — if Claude restructures its composer, this is what
     /// breaks. It's built to fail soft: insertion and submission are separate
     /// steps, so a failure to *send* still leaves the text in the box for you to
     /// submit by hand.
     func deliver(_ text: String, send: Bool = Config.autoSend) async -> DeliveryResult {
         let payload = Self.javaScriptLiteral(text)
 
-        // ProseMirror (ChatGPT's composer) tracks its own document model.
+        // ProseMirror (Claude's composer, like ChatGPT's) tracks its own document model.
         // Assigning textContent updates the DOM but leaves that model empty, so
         // the send button stays disabled. execCommand emits the real
         // beforeinput/input events the editor is listening for.
         let insert = """
             (function (text) {
-              const editor = document.querySelector('#prompt-textarea')
+              const editor = document.querySelector('div.ProseMirror[contenteditable="true"]')
                 || document.querySelector('div[contenteditable="true"]')
                 || document.querySelector('form textarea');
               if (!editor) { return 'no-composer'; }
@@ -220,7 +224,7 @@ final class WebViewController: NSViewController {
         do {
             let outcome = try await webView.evaluateJavaScript(insert) as? String ?? "unknown"
             guard outcome == "ok" else {
-                return .failed("Couldn't reach ChatGPT's composer (\(outcome)).")
+                return .failed("Couldn't reach Claude's composer (\(outcome)).")
             }
         } catch {
             return .failed(error.localizedDescription)
@@ -237,11 +241,11 @@ final class WebViewController: NSViewController {
 
         let sendScript = """
             (function () {
-              const button = document.querySelector('button[data-testid="send-button"]')
-                || document.querySelector('#composer-submit-button')
-                || Array.from(document.querySelectorAll('button')).find(function (b) {
+              const button = document.querySelector('button[aria-label="Send message"]')
+                || document.querySelector('button[aria-label="Send Message"]')
+                || Array.from(document.querySelectorAll('fieldset button, form button')).find(function (b) {
                      const label = (b.getAttribute('aria-label') || '').toLowerCase();
-                     return label.includes('send') || label.includes('submit');
+                     return label.startsWith('send');
                    });
               if (!button) { return 'no-button'; }
               if (button.disabled) { return 'disabled'; }
@@ -315,7 +319,7 @@ final class WebViewController: NSViewController {
             tooltip = "Starting…"
         case .recording:
             symbol = "stop.circle.fill"
-            tooltip = "Stop listening and send to ChatGPT"
+            tooltip = "Stop listening and send to Claude"
         case .transcribing:
             symbol = "waveform.badge.magnifyingglass"
             tooltip = "Transcribing…"
@@ -640,7 +644,7 @@ private final class ErrorOverlayView: NSView {
         wantsLayer = true
         layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
 
-        let title = NSTextField(labelWithString: "Couldn’t load ChatGPT")
+        let title = NSTextField(labelWithString: "Couldn’t load Claude")
         title.font = .systemFont(ofSize: 15, weight: .semibold)
         title.alignment = .center
 
